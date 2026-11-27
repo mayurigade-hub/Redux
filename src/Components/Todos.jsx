@@ -1,10 +1,12 @@
 import { useSelector } from 'react-redux'
+import AddForm from './AddForm'
 
 export default function Todos() {
     const todos = useSelector((state) => state.reducer.todos);
     return(
         <>
         <h1>Todos</h1>
+        <AddForm />
         <ul>
             {todos.map((todo) => (
                 <li key={todo.id}>{todo.task}</li>
