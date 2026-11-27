@@ -1,7 +1,15 @@
 import { useSelector } from 'react-redux'
 import AddForm from './AddForm'
+import { useDispatch } from 'react-redux'
+import { deleteTodo } from '../features/todos/todoSlice'
 
 export default function Todos() {
+    const dispatch = useDispatch();
+
+    const onDeleteHandler = (todoId) => {
+    dispatch(deleteTodo(todoId));
+    }
+
     const todos = useSelector((state) => state.reducer.todos);
     return(
         <>
@@ -9,8 +17,10 @@ export default function Todos() {
         <AddForm />
         <ul>
             {todos.map((todo) => (
-                <li key={todo.id}>{todo.task}</li>
-            ))}
+                <li key={todo.id}>{todo.task}
+                <button onClick = {() => onDeleteHandler(todo.id) }>Delete</button>
+                </li>  
+            ))}   
         </ul>
         </>
     )
