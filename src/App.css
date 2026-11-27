@@ -17,6 +17,11 @@
   }
 }
 
+/* .todos-list {
+  list-style-type: disc;
+  padding-left: 40px;
+} */
+
 .hero {
   position: relative;
 

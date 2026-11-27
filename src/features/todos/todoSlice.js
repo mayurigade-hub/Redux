@@ -1,7 +1,7 @@
 import { createSlice, nanoid } from '@reduxjs/toolkit';
 
 const initialState = {
-    todos: [{ id: 1, text: 'demo-task', isDone: false }],
+    todos: [{ id: 1, task: 'demo-task', isDone: false }],
 };
 
 export const todoSlice = createSlice({
